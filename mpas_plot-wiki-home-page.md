@@ -62,11 +62,7 @@ plot:
 Next we will plot a 3d variable `relhum` ("Relative Humidity"). By default, all vertical levels of a 3d variable will be plotted, so this results in 220 plots (55 vertical levels times 4 time steps).
 
 ```
-  files:
-    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_00.00.00.nc'
-    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_06.00.00.nc'
-    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_12.00.00.nc'
-    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_18.00.00.nc'
+  files: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_*.nc'
   gridfile: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/x1.40962.init.nc'
   vars:
     u_pv:
@@ -105,6 +101,65 @@ When making large numbers of plots, it's highly recommended you take advantage o
 ## Plotting different vertical levels
 
 By default, `mpas_plot` will recognize 
+
+# Using custom colormaps
+`mpas_plot` supports all matplotlib colormaps [listed on this page](https://matplotlib.org/stable/gallery/color/colormap_reference.html), but also allows users to specify custom colormaps. One built-in custom colormap (defined in `colormaps/radar_refl.yaml`) is for radar reflectivity output:
+
+```
+dataset:
+  files: '/glade/work/kavulich/MPAS/plotting/hires_data/diag.2020-08-10_0[0-6].00.00.nc'
+  #files: '/glade/derecho/scratch/gallus/dtc_mpas/expt_dirs/1km_hrrrIC/Texas_test/mpas_atm/2020081000/ens_1_KF/diag.2020-08-1*.nc'
+  gridfile: /glade/work/kavulich/MPAS/plotting/hires_data/history.2020-08-10_00.00.00.nc
+  vars:
+    refl10cm_1km:
+      source: native
+      plot:
+        colormap: radar_refl
+        dpi: 600
+        lakes:
+          scale: '10m'
+          enable: True
+          color: 'lightblue'
+plot:
+  filename: 'hires_data/{var}_{date}_{time}.png'
+  title:
+    text: 'Plot of {varln} for MPAS forecast, {date} {time}'
+  boundaries:
+    detail: 2
+    scale: '10m'
+    color: ['k','gray','lightgray']
+    linewidth: [1,0.5,0.2]
+```
+<img width="1200" alt="refl10cm_1km_2020-08-10_06:00:00" src="https://github.com/user-attachments/assets/226a9e84-6cbf-45c0-98dd-8b98d7fa5ce0" />
+
+
+This is a higher resolution domain, so we will plot county and state boundaries in addition to the default country boundaries, as well as lake outlines.
+
+If we view the colormap file, we can see that it also specifies some specific settings aside from the colorbar that allow it to fully imitate traditional radar displays:
+
+```
+vmin: 5
+vmax: 75
+plot_under: False
+colors:
+ - "#9C9C9C"
+ - "#767676"
+ - "#AAAAFF"
+ - "#8C8CEE"
+ - "#7070C9"
+ - "#00FB90"
+ - "#00BB00"
+ - "#FFFF70"
+ - "#D0D060"
+ - "#FF6060"
+ - "#DA0000"
+ - "#AE0000"
+ - "#0000FF"
+ - "#FFFFFF"
+ - "#E700FF"
+```
+
+The settings `vmin` and `vmax` specify the minimum and maximum values for the specific color mapping, and `plot_under: False` specifies that values less than `vmin` should not be plotted.
 
 # Calculating derived variables
 
