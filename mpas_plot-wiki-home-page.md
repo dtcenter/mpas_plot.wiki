@@ -132,8 +132,50 @@ dataset:
 <img width="300"  alt="delta_rainnc_lev0_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/cfc9f7dc-3812-4121-aa81-533a5ece32de" />
 <img width="300"  alt="delta_rainnc_lev0_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/db1d3ec7-e3a4-486a-b7df-42a1f5b1beb8" />
 
-### Limitations
-There are limitations that need to be kept in mind when using these custom functions. Because they rely on the files passed in by the user, they assume that these files, when sorted alphanumerically, are from a single forecast. The script has no knowledge of files that are not passed in, so you must pass in multiple files in order to see appropriate results (the first time step of this derived variable will always be undefined/a blank plot, as seen above). The script also has no knowledge of the time delta between timesteps; here we have a forecast with 6-hour output intervals, so I have 
+In another example, we specify a different colormap that better illustrates the changes of a non-monotonic field like temperature. This is a higher resolution domain, so we will plot county and state boundaries in addition to the default country boundaries. We also specify `vmin` and `vmax` so that the color scale remains consistent across all plots.
 
-Notice also that here we have to provide our own file attributes such as `long_name` and `units` if we want them to display properly in filenames and titles. This is because this is a generic function that has no knowledge of what quantities it is deriving, it just knows that it is calculating the difference of values at one timestep from another.
+```
+dataset:
+  files: '/glade/work/kavulich/MPAS/plotting/hires_data/diag.2020-08-10_0[0-6].00.00.nc'
+  gridfile: /glade/work/kavulich/MPAS/plotting/hires_data/history.2020-08-10_00.00.00.nc
+  vars:
+    delta_t2m:
+      source: derived
+      function: diff_prev_timestep
+      inputs:
+        - "t2m"
+      attrs:
+        long_name: "1-hour change in 2m temperature"
+        units: "K"
+      plot:
+        colormap: seismic
+        vmin: -10
+        vmax: 10
+plot:
+  filename: 'hires_data/{var}_{date}_{time}.png'
+  title:
+    text: 'Plot of {varln} for MPAS forecast, {date} {time}'
+  boundaries:
+    detail: 2
+    scale: '10m'
+    color: ['k','gray','lightgray']
+    linewidth: [1,0.5,0.2]
+```
+<img width="1200"  alt="delta_t2m_2020-08-10_01:00:00" src="https://github.com/user-attachments/assets/c6fbc099-8a57-430d-bf7c-f5359e844902" />
+
+<img width="300"  alt="delta_t2m_2020-08-10_02:00:00" src="https://github.com/user-attachments/assets/b29f0135-72ec-4500-84db-7848e0cacd03" />
+<img width="300"  alt="delta_t2m_2020-08-10_03:00:00" src="https://github.com/user-attachments/assets/1d10ebed-d3d5-49cb-86f0-28a2824960f3" />
+<img width="300"  alt="delta_t2m_2020-08-10_04:00:00" src="https://github.com/user-attachments/assets/12c18826-e589-429d-b64c-ba1a1d1ee2e9" />
+<img width="300"  alt="delta_t2m_2020-08-10_05:00:00" src="https://github.com/user-attachments/assets/a9da8d49-b592-4167-8225-a2bbd567d3aa" />
+<img width="300"  alt="delta_t2m_2020-08-10_06:00:00" src="https://github.com/user-attachments/assets/aa5cf2d0-0d71-4a19-b71c-2856b668abba" />
+
+
+
+
+### Limitations
+There are limitations that need to be kept in mind when using these custom functions. Notice that here we have to provide our own file attributes such as `long_name` and `units` if we want them to display properly in filenames and titles. This is because this is a generic function that has no knowledge of what quantities it is deriving, it just knows that it is calculating the difference of values at one timestep from another.
+
+Note also that because the script relies on the files passed in by the user, its assumes that these files, when sorted alphanumerically, are from a single forecast. The script has no knowledge of files that are not passed in, so you must pass in multiple files in order to see appropriate results (the first time step of this derived variable will always be undefined/a blank plot, as seen above). The script also has no knowledge of the time delta between timesteps; in the above examples we have a forecasts with 6-hour and 1-hour output intervals respectively, so that is reflected in the `long_name` field we specified.
+
+
 
