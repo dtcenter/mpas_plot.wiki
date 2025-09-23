@@ -13,6 +13,7 @@ plot:
   title:
     text: 'Plot of {varln}, level {lev} for MPAS forecast, {date} {time}'
 ```
+<img width="1200" alt="t2m_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/8b57fbe4-69df-4386-bd64-d18b89f34c90" />
 
 ## Plotting from an MPAS diag file
 
@@ -29,6 +30,7 @@ plot:
   title:
     text: 'Plot of {varln}, level {lev} for MPAS forecast, {date} {time}'
 ```
+<img width="1200" alt="mslp_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/47475e7a-221b-4cf2-8b17-e830746c9e14" />
 
 Note the various bracket `{}` keywords used for the output filename and plot title; these are described in more detail in `default_options.yaml`
 
@@ -37,4 +39,101 @@ Note the various bracket `{}` keywords used for the output filename and plot tit
 
 This utility can plot data from multiple MPAS files simultaneously. This can be done by either providing a list of files, or wildcard pattern matching.
 
-Here we are plotting a 3d variable 
+```
+  files:
+    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_00.00.00.nc'
+    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_06.00.00.nc'
+    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_12.00.00.nc'
+    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_18.00.00.nc'
+  gridfile: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/x1.40962.init.nc'
+  vars:
+    u_pv:
+      source: native
+plot:
+  filename: 'global_data/{var}_lev{lev}_{date}_{time}.png'
+  title:
+    text: 'Plot of {varln}, level {lev} for MPAS forecast, {date} {time}'
+```
+<img width="300" alt="u_pv_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/2182e356-54d9-45df-ac97-94f8c53f993a" />
+<img width="300" alt="u_pv_lev0_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/5d66a488-5ce8-421f-ba64-6fd9d94ec38b" />
+<img width="300" alt="u_pv_lev0_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/bd852ec3-4cfc-43e3-b652-4e08425b201d" />
+<img width="300" alt="u_pv_lev0_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/eefd1351-179e-4055-9dce-32b9de02403c" />
+
+Next we will plot a 3d variable `relhum` ("Relative Humidity"). By default, all vertical levels of a 3d variable will be plotted, so this results in 220 plots (55 vertical levels times 4 time steps).
+
+```
+  files:
+    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_00.00.00.nc'
+    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_06.00.00.nc'
+    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_12.00.00.nc'
+    - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_18.00.00.nc'
+  gridfile: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/x1.40962.init.nc'
+  vars:
+    u_pv:
+      source: native
+plot:
+  filename: 'global_data/{var}_lev{lev}_{date}_{time}.png'
+  title:
+    text: 'Plot of {varln}, level {lev} for MPAS forecast, {date} {time}'
+```
+Level 0:
+
+<img width="300" alt="relhum_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/6f187fab-8553-4f3e-91f6-afb585bf7dc7" />
+<img width="300" alt="relhum_lev0_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/7471d062-6e22-4753-9108-56a38a3ea183" />
+<img width="300" alt="relhum_lev0_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/34bcfeb2-7364-4711-ab60-f7a23470c040" />
+<img width="300" alt="relhum_lev0_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/df2343e3-b672-40da-ac20-1a00d16108ca" />
+
+Level 10:
+
+<img width="300" alt="relhum_lev10_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/ae39571b-2adb-4697-9c48-5297d9753ddb" />
+<img width="300" alt="relhum_lev10_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/8a7d7ba3-a237-417d-8138-a75e5c71b1d7" />
+<img width="300" alt="relhum_lev10_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/de8cdea5-c647-4da5-817b-048c3b04b279" />
+<img width="300" alt="relhum_lev10_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/26c4cef6-d27d-4a6a-8567-41e83970a516" />
+
+Level 50:
+
+<img width="300" alt="relhum_lev50_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/d6f843ca-d581-46c1-8716-e9f98e4f91cb" />
+<img width="300" alt="relhum_lev50_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/7e783212-a78f-4182-a476-011dc4975f43" />
+<img width="300" alt="relhum_lev50_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/5085e392-ff73-444d-a74c-ebc03b45de50" />
+<img width="300" alt="relhum_lev50_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/aeab4b0c-b907-4d75-af35-c7fc8ff35e5e" />
+
+
+When making large numbers of plots, it's highly recommended you take advantage of `plot_mpas`'s parallel capability through Python's multiprocessing:
+
+`python plot_mpas_netcdf.py -p 16`
+
+## Plotting different vertical levels
+
+By default, `mpas_plot` will recognize 
+
+# Calculating derived variables
+
+`mpas_plot` provides the capability to calculate derived variables on the MPAS native grid. These simple functions take advantage of UxArray's capabilities to do matrix operations on the native grid (at least, those matrix operations that do not require a structured grid). These variables can be derived using pre-defined functions in `custom_functions.py`; users can define their own functions in this file if they wish.
+
+## diff_prev_timestep
+
+`diff_prev_timestep` is a function that will take a given field and calculate the difference between that field and the values from the previous timestep (assuming the user has provided multiple timesteps of input).
+
+```
+dataset:
+  files: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_*.nc'
+    delta_rainnc:
+      source: derived
+      function: diff_prev_timestep
+      inputs:
+        - "rainnc"
+      attrs:
+        long_name: "6-hour total grid-scale precipitation"
+        units: "mm"
+      vmax: 300
+```
+<img width="300"  alt="delta_rainnc_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/a5799f71-7217-434c-911e-e25763c316e9" />
+<img width="300"  alt="delta_rainnc_lev0_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/dca7759f-9558-42ca-a2e8-75140f4f6e1e" />
+<img width="300"  alt="delta_rainnc_lev0_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/cfc9f7dc-3812-4121-aa81-533a5ece32de" />
+<img width="300"  alt="delta_rainnc_lev0_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/db1d3ec7-e3a4-486a-b7df-42a1f5b1beb8" />
+
+### Limitations
+There are limitations that need to be kept in mind when using these custom functions. Because they rely on the files passed in by the user, they assume that these files, when sorted alphanumerically, are from a single forecast. The script has no knowledge of files that are not passed in, so you must pass in multiple files in order to see appropriate results (the first time step of this derived variable will always be undefined/a blank plot, as seen above). The script also has no knowledge of the time delta between timesteps; here we have a forecast with 6-hour output intervals, so I have 
+
+Notice also that here we have to provide our own file attributes such as `long_name` and `units` if we want them to display properly in filenames and titles. This is because this is a generic function that has no knowledge of what quantities it is deriving, it just knows that it is calculating the difference of values at one timestep from another.
+
