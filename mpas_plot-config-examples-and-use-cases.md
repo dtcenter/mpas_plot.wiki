@@ -98,9 +98,66 @@ When making large numbers of plots, it's highly recommended you take advantage o
 
 `python plot_mpas_netcdf.py -p 16`
 
-## Plotting different vertical levels
+# Plotting different vertical levels
 
-By default, `mpas_plot` will recognize 
+## Plotting a subset of all vertical levels
+
+If the user only wishes to plot a single vertical level, or some subset of the vertical levels, this can be done with the `lev:` setting:
+
+```
+dataset:
+  files: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-08_00.00.00.nc'
+  gridfile: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/x1.40962.init.nc'
+  vars:
+    vorticity:
+      source: native
+      lev:
+        - 0
+        - 1
+        - 2
+        - 3
+    qv:
+      source: native
+      lev:
+        - 10
+    surface_pressure:
+      source: native
+```
+
+Note that all dimensions are zero-indexed, typically bottom-up, so level "10" is actually the 11th vertical level from the bottom. 
+
+## Variables with non-standard vertical levels
+
+By default, `mpas_plot` will attempt to plot all vertical levels by referencing the dimension `nVertLevels`, which is the standard MPAS variable name for vertical levels for atmospheric 3-dimensional variables. However, some variables typically have different sets of dimensions, such as vertical velocity or soil levels, which results in a plotting error:
+
+```
+$ python plot_mpas_netcdf.py
+INFO     Loading user config settings
+INFO     Loading data from netcdf files
+INFO     Setting up plot tasks
+INFO     Submitting to starmap
+INFO     Starting plotit() for var='w', lev=0
+CRITICAL Data Variable must be 1-dimensional, with shape 40962 for face-centered data.
+...
+...
+PlotError: Variable w may not have standard vertical levels (nVertLevels):
+dimensions=('n_face', 'nVertLevelsP1')
+Check documentation for how to handle variables with non-standard vertical levels
+```
+
+To avoid this error, you can specify the vertical coordinate (found in "dimensions" printed in the error message) in this way:
+
+```
+dataset:
+  files: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-08_00.00.00.nc'
+  vars:
+    w:
+      source: native
+      lev:
+        - 0
+      vertcoord: nVertLevelsP1
+```
+
 
 # Using custom colormaps
 `mpas_plot` supports all matplotlib colormaps [listed on this page](https://matplotlib.org/stable/gallery/color/colormap_reference.html), but also allows users to specify custom colormaps. One built-in custom colormap (defined in `colormaps/radar_refl.yaml`) is for radar reflectivity output:
