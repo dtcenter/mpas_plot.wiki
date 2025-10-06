@@ -282,12 +282,61 @@ plot:
 <img width="300"  alt="delta_t2m_2020-08-10_06:00:00" src="https://github.com/user-attachments/assets/aa5cf2d0-0d71-4a19-b71c-2856b668abba" />
 
 
-
-
 ### Limitations
 There are limitations that need to be kept in mind when using these custom functions. Notice that here we have to provide our own file attributes such as `long_name` and `units` if we want them to display properly in filenames and titles. This is because this is a generic function that has no knowledge of what quantities it is deriving, it just knows that it is calculating the difference of values at one timestep from another.
 
 Note also that because the script relies on the files passed in by the user, its assumes that these files, when sorted alphanumerically, are from a single forecast. The script has no knowledge of files that are not passed in, so you must pass in multiple files in order to see appropriate results (the first time step of this derived variable will always be undefined/a blank plot, as seen above). The script also has no knowledge of the time delta between timesteps; in the above examples we have a forecasts with 6-hour and 1-hour output intervals respectively, so that is reflected in the `long_name` field we specified.
 
+## More examples
+
+### Vertical max/min of a 3d-field
+
+The functions `vert_max` and `vert_min` are provided for plotting the vertical max/min respectively of a 3d field:
+
+```
+dataset:
+  files: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-08_00.00.00.nc'
+  vars:
+    vert_max_meridional:
+      source: derived
+      function: vert_max
+      inputs:
+        - "uReconstructMeridional"
+      attrs:
+        long_name: "Maximum meridional wind speed across full depth of atmosphere"
+        units: "m/s"
+    vert_min_meridional:
+      source: derived
+      function: vert_min
+      inputs:
+        - "uReconstructMeridional"
+      attrs:
+        long_name: "Minimum meridional wind speed across full depth of atmosphere"
+        units: "m/s"
+
+plot:
+  filename: 'vertmax/{var}_{date}_{time}.png'
+  title:
+    text: 'Plot of {varln}, for MPAS forecast, {date} {time}'
+  boundaries:
+    detail: 0
+    scale: '10m'
+    color: 'k'
+    linewidth: 0.5
+  coastlines:
+    scale: '10m'
+    color: 'k'
+    linewidth: 0.2
+  colorbar:
+    orientation: horizontal
+    label: 'Units: {units}'
+  colormap: "PiYG"
+  dpi: 300
+  figwidth: 5
+  vmin: -50
+  vmax: 50
+```
+<img width="600" alt="vert_max_meridional_2025-05-08_00:00:00" src="https://github.com/user-attachments/assets/e08b313b-2ff6-4ee4-81a6-195e49b4408a" />
+<img width="600" alt="vert_min_meridional_2025-05-08_00:00:00" src="https://github.com/user-attachments/assets/0896c933-bd26-4a23-a34c-6c33c361e566" />
 
 
