@@ -20,6 +20,7 @@ plot:
 MPAS diag files introduce slightly more complexity; because diag files do not contain all the necessary native grid data, we need to read that grid data from a file that contains it. Here we use the input grid file we used to create the MPAS domain, but often MPAS history files can be used as well.
 
 ```
+dataset:
   files: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/diag.2025-05-14_00.00.00.nc'
   gridfile: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/x1.40962.init.nc'
   vars:
@@ -40,6 +41,7 @@ Note the various bracket `{}` keywords used for the output filename and plot tit
 This utility can plot data from multiple MPAS files simultaneously. This can be done by either providing a list of files, or wildcard pattern matching.
 
 ```
+dataset:
   files:
     - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_00.00.00.nc'
     - '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_06.00.00.nc'
@@ -62,6 +64,7 @@ plot:
 Next we will plot a 3d variable `relhum` ("Relative Humidity"). By default, all vertical levels of a 3d variable will be plotted, so this results in 220 plots (55 vertical levels times 4 time steps).
 
 ```
+dataset:
   files: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_*.nc'
   gridfile: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/x1.40962.init.nc'
   vars:
@@ -313,7 +316,6 @@ dataset:
       attrs:
         long_name: "Minimum meridional wind speed across full depth of atmosphere"
         units: "m/s"
-
 plot:
   filename: 'vertmax/{var}_{date}_{time}.png'
   title:
