@@ -167,7 +167,7 @@ dataset:
 
 ```
 dataset:
-  files: '/glade/work/kavulich/MPAS/plotting/hires_data/diag.2020-08-10_0[0-6].00.00.nc'
+  files: '/glade/work/kavulich/MPAS/plotting/hires_data/diag.2020-08-10_06.00.00.nc'
   gridfile: /glade/work/kavulich/MPAS/plotting/hires_data/history.2020-08-10_00.00.00.nc
   vars:
     refl10cm_1km:
