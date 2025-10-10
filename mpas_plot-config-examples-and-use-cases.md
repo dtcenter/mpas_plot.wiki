@@ -168,7 +168,6 @@ dataset:
 ```
 dataset:
   files: '/glade/work/kavulich/MPAS/plotting/hires_data/diag.2020-08-10_0[0-6].00.00.nc'
-  #files: '/glade/derecho/scratch/gallus/dtc_mpas/expt_dirs/1km_hrrrIC/Texas_test/mpas_atm/2020081000/ens_1_KF/diag.2020-08-1*.nc'
   gridfile: /glade/work/kavulich/MPAS/plotting/hires_data/history.2020-08-10_00.00.00.nc
   vars:
     refl10cm_1km:
