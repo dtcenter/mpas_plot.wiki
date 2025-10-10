@@ -160,6 +160,94 @@ dataset:
         - 0
       vertcoord: nVertLevelsP1
 ```
+# Projection settings
+By default `mpas_plot` will plot all the data from the MPAS file(s), either a full global projection for global data or the regional domain for limited area MPAS, using the default "Plate Carée" projection, which is a lat-lon projection.
+
+## Plotting subdomains
+ To plot a specific subdomain, you can use the `latrange` and `lonrange` settings under `projection:`
+
+```
+dataset:
+  files: '/glade/work/kavulich/MPAS/plotting/hires_data/diag.2020-08-10_06.00.00.nc'
+  gridfile: /glade/work/kavulich/MPAS/plotting/hires_data/history.2020-08-10_00.00.00.nc
+  vars:
+    vorticity_925hPa:
+      source: native
+      plot:
+        colormap: PuOr
+plot:
+  filename: 'hires_data/{var}_{date}_{time}.png'
+  title:
+    text: 'Plot of {varln} for MPAS forecast, {date} {time}'
+  boundaries:
+    detail: 2
+    scale: '10m'
+    color: ['k','gray','lightgray']
+    linewidth: [1,0.5,0.2]
+  projection:
+    projection: PlateCarree
+    latrange:
+      - 35
+      - 40
+    lonrange:
+      - -95
+      - -85
+```
+<img width="1200" alt="vorticity_925hPa_2020-08-10_06:00:00-0" src="https://github.com/user-attachments/assets/ab9b4aa6-5aca-4d24-8d95-e29f5ace6089" />
+
+
+Note that with this regional domain, we have specified a plotting region that extends outside of the domain; in this case the script will simply plot no data.
+
+
+You can plot different subdomains for different variables if desired:
+
+```
+dataset:
+  files: '/glade/work/kavulich/MPAS/plotting/hires_data/diag.2020-08-10_06.00.00.nc'
+  gridfile: /glade/work/kavulich/MPAS/plotting/hires_data/history.2020-08-10_00.00.00.nc
+  vars:
+    temperature_925hPa:
+      source: native
+      plot:
+        colormap: jet
+        projection:
+          latrange:
+            - 38
+            - 43
+          lonrange:
+            - -95
+            - -90
+    dewpoint_925hPa:
+      source: native
+      plot:
+        colormap: YlGn
+        projection:
+          latrange:
+            - 40
+            - 45
+          lonrange:
+            - -90
+            - -85
+plot:
+  filename: 'hires_data/{var}_{date}_{time}.png'
+  title:
+    text: 'Plot of {varln} for MPAS forecast, {date} {time}'
+  boundaries:
+    detail: 2
+    scale: '10m'
+    color: ['k','gray','lightgray']
+    linewidth: [1,0.5,0.2]
+  lakes:
+    enable: True
+    scale: '10m'
+    color: 'lightblue'
+  polycollection: True
+  dpi: 200
+  figheight: 3
+  figwidth: 6
+```
+<img width="600" alt="dewpoint_925hPa_2020-08-10_06:00:00-3" src="https://github.com/user-attachments/assets/d3b488a0-a374-482c-b450-0d17fc88ddad" />
+<img width="600" alt="temperature_925hPa_2020-08-10_06:00:00-3" src="https://github.com/user-attachments/assets/a3ecb4f9-b326-46c7-8fc3-b73dac7f043d" />
 
 
 # Using custom colormaps
