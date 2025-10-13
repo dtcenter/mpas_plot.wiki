@@ -241,7 +241,6 @@ plot:
     enable: True
     scale: '10m'
     color: 'lightblue'
-  polycollection: True
   dpi: 200
   figheight: 3
   figwidth: 6
