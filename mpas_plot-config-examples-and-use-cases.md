@@ -68,7 +68,7 @@ dataset:
   files: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_*.nc'
   gridfile: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/x1.40962.init.nc'
   vars:
-    u_pv:
+    relhum:
       source: native
 plot:
   filename: 'global_data/{var}_lev{lev}_{date}_{time}.png'
