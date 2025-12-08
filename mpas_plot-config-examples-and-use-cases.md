@@ -13,7 +13,7 @@ plot:
   title:
     text: 'Plot of {varln}, level {lev} for MPAS forecast, {date} {time}'
 ```
-<img width="1200" alt="t2m_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/8b57fbe4-69df-4386-bd64-d18b89f34c90" />
+<img width="1200" alt="t2m_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/749c80d1-f8d3-40b3-980a-6d70774741c8" />
 
 ## Plotting from an MPAS diag file
 
@@ -31,7 +31,7 @@ plot:
   title:
     text: 'Plot of {varln}, level {lev} for MPAS forecast, {date} {time}'
 ```
-<img width="1200" alt="mslp_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/47475e7a-221b-4cf2-8b17-e830746c9e14" />
+<img width="1200" alt="mslp_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/56b17658-bb70-4580-93e4-3ca491328c20" />
 
 Note the various bracket `{}` keywords used for the output filename and plot title; these are described in more detail in `default_options.yaml`
 
@@ -56,10 +56,10 @@ plot:
   title:
     text: 'Plot of {varln}, level {lev} for MPAS forecast, {date} {time}'
 ```
-<img width="300" alt="u_pv_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/2182e356-54d9-45df-ac97-94f8c53f993a" />
-<img width="300" alt="u_pv_lev0_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/5d66a488-5ce8-421f-ba64-6fd9d94ec38b" />
-<img width="300" alt="u_pv_lev0_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/bd852ec3-4cfc-43e3-b652-4e08425b201d" />
-<img width="300" alt="u_pv_lev0_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/eefd1351-179e-4055-9dce-32b9de02403c" />
+<img width="300"  alt="u_pv_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/602a0403-7543-48de-8e0e-800ccad06d66" />
+<img width="300"  alt="u_pv_lev0_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/76770a06-4ff8-498d-869e-9fdb14c6888e" />
+<img width="300"  alt="u_pv_lev0_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/650a0109-d985-4aa0-91b8-77f8f9e3a99d" />
+<img width="300"  alt="u_pv_lev0_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/663dbfe5-2b7e-4636-aaf2-197f48f4b149" />
 
 Next we will plot a 3d variable `relhum` ("Relative Humidity"). By default, all vertical levels of a 3d variable will be plotted, so this results in 220 plots (55 vertical levels times 4 time steps).
 
@@ -77,24 +77,24 @@ plot:
 ```
 Level 0:
 
-<img width="300" alt="relhum_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/6f187fab-8553-4f3e-91f6-afb585bf7dc7" />
-<img width="300" alt="relhum_lev0_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/7471d062-6e22-4753-9108-56a38a3ea183" />
-<img width="300" alt="relhum_lev0_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/34bcfeb2-7364-4711-ab60-f7a23470c040" />
-<img width="300" alt="relhum_lev0_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/df2343e3-b672-40da-ac20-1a00d16108ca" />
+<img width="300"  alt="relhum_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/f15bd5e0-85d1-48ce-8b6f-da776877183b" />
+<img width="300"  alt="relhum_lev0_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/fee7cdd2-4059-46d2-85d6-3ced1fb1fde5" />
+<img width="300"  alt="relhum_lev0_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/b7a5c357-4bc5-4cc5-8df3-76a4d201990b" />
+<img width="300"  alt="relhum_lev0_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/bcb046be-4c36-4fb9-954b-a088bbd64116" />
 
 Level 10:
 
-<img width="300" alt="relhum_lev10_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/ae39571b-2adb-4697-9c48-5297d9753ddb" />
-<img width="300" alt="relhum_lev10_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/8a7d7ba3-a237-417d-8138-a75e5c71b1d7" />
-<img width="300" alt="relhum_lev10_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/de8cdea5-c647-4da5-817b-048c3b04b279" />
-<img width="300" alt="relhum_lev10_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/26c4cef6-d27d-4a6a-8567-41e83970a516" />
+<img width="300"  alt="relhum_lev10_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/254a8f93-9f6e-404d-ba65-1352b4510ca5" />
+<img width="300"  alt="relhum_lev10_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/73a4de4a-9bec-4f41-9f4c-7115ee348e5d" />
+<img width="300"  alt="relhum_lev10_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/5dde6ea1-f9c5-47e7-ba5c-a5fb1e9ce4f7" />
+<img width="300"  alt="relhum_lev10_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/080b3100-1c24-426d-9114-d4f135f3ddfa" />
 
 Level 50:
 
-<img width="300" alt="relhum_lev50_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/d6f843ca-d581-46c1-8716-e9f98e4f91cb" />
-<img width="300" alt="relhum_lev50_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/7e783212-a78f-4182-a476-011dc4975f43" />
-<img width="300" alt="relhum_lev50_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/5085e392-ff73-444d-a74c-ebc03b45de50" />
-<img width="300" alt="relhum_lev50_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/aeab4b0c-b907-4d75-af35-c7fc8ff35e5e" />
+<img width="300"  alt="relhum_lev50_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/37c1d1df-5369-40cf-9b20-fc49b7b32608" />
+<img width="300"  alt="relhum_lev50_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/e74086f6-e980-480c-9db5-c21e02f80b80" />
+<img width="300"  alt="relhum_lev50_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/0fb422dd-625e-4bae-9e4a-58f5477019ef" />
+<img width="300"  alt="relhum_lev50_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/91936f1a-949a-40de-bb7f-7945dc220fb1" />
 
 
 When making large numbers of plots, it's highly recommended you take advantage of `plot_mpas`'s parallel capability through Python's multiprocessing:
@@ -129,6 +129,8 @@ dataset:
     surface_pressure:
       source: native
 ```
+<img width="600" alt="vorticity_3" src="https://github.com/user-attachments/assets/d5c6db49-1dcf-4456-ae92-1f0939d33b07" />
+<img width="600" alt="qv_10" src="https://github.com/user-attachments/assets/24ccbb0f-6958-433f-818b-681a6f338e90" />
 
 Note that all dimensions are zero-indexed, typically bottom-up, so level "10" is actually the 11th vertical level from the bottom. 
 
@@ -164,6 +166,9 @@ dataset:
         - 0
       vertcoord: nVertLevelsP1
 ```
+<img width="1200" alt="w_0" src="https://github.com/user-attachments/assets/ec1a9fa4-3140-42f5-ba3e-c661a12b6342" />
+
+
 # Projection settings
 By default `mpas_plot` will plot all the data from the MPAS file(s), either a full global projection for global data or the regional domain for limited area MPAS, using the default "Plate Carée" projection, which is a lat-lon projection.
 
@@ -197,8 +202,7 @@ plot:
       - -95
       - -85
 ```
-<img width="1200" alt="vorticity_925hPa_2020-08-10_06:00:00-0" src="https://github.com/user-attachments/assets/ab9b4aa6-5aca-4d24-8d95-e29f5ace6089" />
-
+<img width="1200" alt="vorticity_925hPa_2020-08-10_06:00:00" src="https://github.com/user-attachments/assets/d90d61aa-a752-4418-beb3-40fa4393869c" />
 
 Note that with this regional domain, we have specified a plotting region that extends outside of the domain; in this case the script will simply plot no data.
 
@@ -249,9 +253,9 @@ plot:
   figheight: 3
   figwidth: 6
 ```
-<img width="600" alt="dewpoint_925hPa_2020-08-10_06:00:00-3" src="https://github.com/user-attachments/assets/d3b488a0-a374-482c-b450-0d17fc88ddad" />
-<img width="600" alt="temperature_925hPa_2020-08-10_06:00:00-3" src="https://github.com/user-attachments/assets/a3ecb4f9-b326-46c7-8fc3-b73dac7f043d" />
 
+<img width="600" alt="dewpoint_925hPa_2020-08-10_06:00:00" src="https://github.com/user-attachments/assets/cedc014f-a865-4f8a-bcbc-d2cd68564aec" />
+<img width="600" alt="temperature_925hPa_2020-08-10_06:00:00" src="https://github.com/user-attachments/assets/3f2b6bef-7624-4f7d-b6ad-970c6ab3d953" />
 
 # Using custom colormaps
 `mpas_plot` supports all matplotlib colormaps [listed on this page](https://matplotlib.org/stable/gallery/color/colormap_reference.html), but also allows users to specify custom colormaps. One built-in custom colormap (defined in `colormaps/radar_refl.yaml`) is for radar reflectivity output:
@@ -280,7 +284,7 @@ plot:
     color: ['k','gray','lightgray']
     linewidth: [1,0.5,0.2]
 ```
-<img width="1200" alt="refl10cm_1km_2020-08-10_06:00:00" src="https://github.com/user-attachments/assets/226a9e84-6cbf-45c0-98dd-8b98d7fa5ce0" />
+<img width="1200" alt="refl10cm_1km_2020-08-10_06:00:00" src="https://github.com/user-attachments/assets/819b14c4-e3ac-4f8e-9ca1-f205a5874146" />
 
 
 This is a higher resolution domain, so we will plot county and state boundaries in addition to the default country boundaries, as well as lake outlines.
@@ -332,11 +336,16 @@ dataset:
         long_name: "6-hour total grid-scale precipitation"
         units: "mm"
       vmax: 300
+plot:
+  filename: 'hires_data/{var}_{date}_{time}.png'
+  title:
+    text: 'Plot of {varln} for MPAS forecast, {date} {time}'
 ```
-<img width="300"  alt="delta_rainnc_lev0_2025-05-14_00:00:00" src="https://github.com/user-attachments/assets/a5799f71-7217-434c-911e-e25763c316e9" />
-<img width="300"  alt="delta_rainnc_lev0_2025-05-14_06:00:00" src="https://github.com/user-attachments/assets/dca7759f-9558-42ca-a2e8-75140f4f6e1e" />
-<img width="300"  alt="delta_rainnc_lev0_2025-05-14_12:00:00" src="https://github.com/user-attachments/assets/cfc9f7dc-3812-4121-aa81-533a5ece32de" />
-<img width="300"  alt="delta_rainnc_lev0_2025-05-14_18:00:00" src="https://github.com/user-attachments/assets/db1d3ec7-e3a4-486a-b7df-42a1f5b1beb8" />
+
+<img width="300" alt="delta_rainnc_2025-05-14_00:00:00-0" src="https://github.com/user-attachments/assets/6ca32aaa-078d-49f0-9d46-4a283bd2c21c" />
+<img width="300" alt="delta_rainnc_2025-05-14_06:00:00-0" src="https://github.com/user-attachments/assets/062ace08-73cb-49d7-9c92-aeed11c7c8ef" />
+<img width="300" alt="delta_rainnc_2025-05-14_12:00:00-0" src="https://github.com/user-attachments/assets/d9609b56-b757-4d12-83ef-97580ff7b2bc" />
+<img width="300" alt="delta_rainnc_2025-05-14_18:00:00-0" src="https://github.com/user-attachments/assets/c037b523-d597-4e90-83b3-8c5820ba172a" />
 
 In another example, we specify a different colormap that better illustrates the changes of a non-monotonic field like temperature. This is a higher resolution domain, so we will plot county and state boundaries in addition to the default country boundaries. We also specify `vmin` and `vmax` so that the color scale remains consistent across all plots.
 
@@ -366,15 +375,18 @@ plot:
     scale: '10m'
     color: ['k','gray','lightgray']
     linewidth: [1,0.5,0.2]
+  pixel_ratio: 2
+  dpi: 400
 ```
-<img width="1200"  alt="delta_t2m_2020-08-10_01:00:00" src="https://github.com/user-attachments/assets/c6fbc099-8a57-430d-bf7c-f5359e844902" />
 
-<img width="300"  alt="delta_t2m_2020-08-10_02:00:00" src="https://github.com/user-attachments/assets/b29f0135-72ec-4500-84db-7848e0cacd03" />
-<img width="300"  alt="delta_t2m_2020-08-10_03:00:00" src="https://github.com/user-attachments/assets/1d10ebed-d3d5-49cb-86f0-28a2824960f3" />
-<img width="300"  alt="delta_t2m_2020-08-10_04:00:00" src="https://github.com/user-attachments/assets/12c18826-e589-429d-b64c-ba1a1d1ee2e9" />
-<img width="300"  alt="delta_t2m_2020-08-10_05:00:00" src="https://github.com/user-attachments/assets/a9da8d49-b592-4167-8225-a2bbd567d3aa" />
-<img width="300"  alt="delta_t2m_2020-08-10_06:00:00" src="https://github.com/user-attachments/assets/aa5cf2d0-0d71-4a19-b71c-2856b668abba" />
+<img width="1200" alt="delta_t2m_2020-08-10_01:00:00-1" src="https://github.com/user-attachments/assets/e1e1fbc0-cdb5-4646-864b-a5703d90d393" />
 
+<img width="300" alt="delta_t2m_2020-08-10_02:00:00-1" src="https://github.com/user-attachments/assets/f4c8bade-f3e1-486e-ac2b-029930b0976b" />
+<img width="300" alt="delta_t2m_2020-08-10_03:00:00-1" src="https://github.com/user-attachments/assets/6d869d70-ac2c-4ee3-b546-62e4b531d365" />
+<img width="300" alt="delta_t2m_2020-08-10_04:00:00-1" src="https://github.com/user-attachments/assets/71e53bb5-0fe9-428a-8d49-b2c1fcb1319c" />
+<img width="300" alt="delta_t2m_2020-08-10_05:00:00-1" src="https://github.com/user-attachments/assets/616588b2-bd7f-4176-8e32-fa0506fadd92" />
+
+Because this is a high-resolution domain, to see more plot detail we set `pixel_ratio: 2` and `dpi: 400`.
 
 ### Limitations
 There are limitations that need to be kept in mind when using these custom functions. Notice that here we have to provide our own file attributes such as `long_name` and `units` if we want them to display properly in filenames and titles. This is because this is a generic function that has no knowledge of what quantities it is deriving, it just knows that it is calculating the difference of values at one timestep from another.
@@ -429,7 +441,7 @@ plot:
   vmin: -50
   vmax: 50
 ```
-<img width="600" alt="vert_max_meridional_2025-05-08_00:00:00" src="https://github.com/user-attachments/assets/e08b313b-2ff6-4ee4-81a6-195e49b4408a" />
-<img width="600" alt="vert_min_meridional_2025-05-08_00:00:00" src="https://github.com/user-attachments/assets/0896c933-bd26-4a23-a34c-6c33c361e566" />
 
+<img width="600" alt="vert_max_meridional_2025-05-08_00:00:00" src="https://github.com/user-attachments/assets/c8ad1f91-2207-4a20-afde-e8412c7ee418" />
+<img width="600" alt="vert_min_meridional_2025-05-08_00:00:00" src="https://github.com/user-attachments/assets/cbd74013-3e06-4931-b591-d518cff2491e" />
 
