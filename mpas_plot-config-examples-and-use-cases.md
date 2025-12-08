@@ -101,6 +101,9 @@ When making large numbers of plots, it's highly recommended you take advantage o
 
 `python plot_mpas_netcdf.py -p 16`
 
+## Controlling plot dimensions and quality
+
+
 # Plotting different vertical levels
 
 ## Plotting a subset of all vertical levels
@@ -140,10 +143,11 @@ INFO     Loading data from netcdf files
 INFO     Setting up plot tasks
 INFO     Submitting to starmap
 INFO     Starting plotit() for var='w', lev=0
-CRITICAL Data Variable must be 1-dimensional, with shape 40962 for face-centered data.
+CRITICAL Expected a 1D DataArray over 'n_face', but got 2 dimensions: ('n_face', 'nVertLevelsP1')
 ...
 ...
-PlotError: Variable w may not have standard vertical levels (nVertLevels):
+ERROR    PlotError:
+ERROR    Variable w may not have standard vertical levels (nVertLevels):
 dimensions=('n_face', 'nVertLevelsP1')
 Check documentation for how to handle variables with non-standard vertical levels
 ```
@@ -281,7 +285,7 @@ plot:
 
 This is a higher resolution domain, so we will plot county and state boundaries in addition to the default country boundaries, as well as lake outlines.
 
-If we view the colormap file, we can see that it also specifies some specific settings aside from the colorbar that allow it to fully imitate traditional radar displays:
+If we view the colormap file `colormaps/radar_refl.yaml`, we can see that it also specifies some specific settings aside from the colorbar that allow it to fully imitate traditional radar displays:
 
 ```
 vmin: 5
@@ -318,6 +322,7 @@ The settings `vmin` and `vmax` specify the minimum and maximum values for the sp
 ```
 dataset:
   files: '/glade/work/kavulich/MPAS/tutorial/120km_global/rundir/history.2025-05-14_*.nc'
+  vars:
     delta_rainnc:
       source: derived
       function: diff_prev_timestep
