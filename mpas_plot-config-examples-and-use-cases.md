@@ -1,3 +1,33 @@
+# The config file
+
+The config file consists of two or more top-level sections depending on what plots you would like to create:
+
+- **`dataset:`** specifies what data to plot. `dataset:files:`, for example, sets which netCDF files to create plots from, and `dataset:vars` sets what variables to plot, and what type for each variable.
+- **`plot:`** specifies how a figure *looks* — `vmin`, `colormap`, `title`, `dpi`, `projection`. It can exist at the top level (setting defaults for all plots), under a variable (setting defaults for all plot types for that variable), and inside a plot type block, each overriding the last.
+- **`<plot type>:`** defines how a specific plot type *behaves*. The valid plot types right now are `model_level` (default) and `cross_section`. The 
+
+
+
+```
+plot:                            figure styling for every figure
+  <plot type>:                     that type's settings, for every variable
+
+dataset:vars:<var>:
+  source, inputs, function, attrs  what to read          (variable level only)
+  lev, vertcoord                   defaults for every block below
+  plot:                            styling for every block below
+  <plot type>:                     one block per figure type
+      lev, vertcoord               override the variable-level value
+      plot:                        styling, merged last
+      <anything else>              a setting of that plot type
+```
+
+
+A type's settings are exactly the keys of its top-level section in `default_options.yaml`. 
+Only the kinds of figure a variable asks for are produced: a `cross_section:` block alone gives
+sections and no maps; both kinds need both blocks; no block at all means today's behaviour.
+
+
 # Simple use cases
 ## Plotting a single 2d variable from a single MPAS history file
 
